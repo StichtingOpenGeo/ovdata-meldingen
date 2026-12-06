@@ -51,11 +51,23 @@ docker run --rm \
         # resolved against the composer image PHP, which need not match.
         composer config platform.php "${PHP_TARGET}"
 
+        # Composer refuses to resolve packages with open security advisories.
+        # Every Flarum 1.x needs league/flysystem 1.x, and GHSA-cxf4-7mrp-vvpr
+        # (malformed UTF-8 bypasses the path normalizer) covers all releases
+        # up to 3.35.2, so no 1.x fix exists. Flarum only hands flysystem
+        # server-generated paths (avatars, assets). Drop this on Flarum 2.
+        composer config --json policy.advisories.ignore-id "[\"PKSA-w9tt-7782-78jx\"]"
+
         # --no-install resolves and writes the lock without downloading.
         # ext-* requirements are ignored here because this container has none
         # of them; the real "composer install" in the Dockerfile runs on an
         # image that does, and enforces them properly there.
+        #
+        # Every extension the forum uses goes on this line: composer.json is
+        # rebuilt from the skeleton each run, so anything added only to
+        # composer.json by hand is silently dropped from the next lock.
         composer require "fof/gamification${GAMIFICATION_VERSION:+:$GAMIFICATION_VERSION}" \
+            "fof/webhooks:^1.3" "flarum-lang/dutch:^1.4" \
             --no-install --no-scripts "--ignore-platform-req=ext-*"
 
         cp composer.json composer.lock /lock/

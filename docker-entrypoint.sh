@@ -302,6 +302,12 @@ if [ "${fresh_install:-}" != 1 ] && [ "$SEED_TAGS_ALWAYS" = "true" ]; then
 fi
 
 # --- housekeeping ------------------------------------------------------------
+# public/assets is a named volume, so files a newer image ships there never
+# reach it on their own. Core 1.8.x started loading
+# assets/xslt-polyfill/xslt-polyfill.min.js for browsers without XSLT
+# (Chrome dropped it), and the missing file broke the whole frontend.
+# Publishing on every boot copies whatever the current image carries.
+flarum assets:publish
 flarum cache:clear
 
 # No chown here: the container runs as www-data, the image already assigns
