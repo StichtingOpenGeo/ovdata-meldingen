@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "864f7e2050f82c318135a096562ca39b",
+    "content-hash": "f7ce0e1f14af38891070ce19bde25b9f",
     "packages": [
         {
             "name": "axy/backtrace",
@@ -2745,6 +2745,88 @@
             ],
             "time": "2026-04-11T18:16:20+00:00",
             "published-time": "2026-04-18T21:01:29+00:00"
+        },
+        {
+            "name": "flectar/flarum-turnstile",
+            "version": "1.1.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/flectar/flarum-ext-turnstile.git",
+                "reference": "774eaa221da239e3a4c6cd0f0f6aa2edda81cc6e"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/flectar/flarum-ext-turnstile/zipball/774eaa221da239e3a4c6cd0f0f6aa2edda81cc6e",
+                "reference": "774eaa221da239e3a4c6cd0f0f6aa2edda81cc6e",
+                "shasum": ""
+            },
+            "require": {
+                "flarum/core": "^1.8.0",
+                "guzzlehttp/guzzle": "^7.0"
+            },
+            "type": "flarum-extension",
+            "extra": {
+                "flarum-cli": {
+                    "modules": {
+                        "js": true,
+                        "css": true,
+                        "admin": true,
+                        "forum": true,
+                        "locale": true,
+                        "gitConf": true,
+                        "styleci": true,
+                        "jsCommon": true,
+                        "prettier": true,
+                        "typescript": false,
+                        "bundlewatch": false,
+                        "editorConfig": true,
+                        "githubActions": true,
+                        "backendTesting": false
+                    }
+                },
+                "flarum-extension": {
+                    "icon": {
+                        "image": "resources/assets/Cloudflare_Turnstile_logo.svg",
+                        "backgroundSize": "80%",
+                        "backgroundColor": "#ffffff",
+                        "backgroundRepeat": "no-repeat",
+                        "backgroundPosition": "center"
+                    },
+                    "title": "Cloudflare Turnstile",
+                    "category": "feature"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Flectar\\Turnstile\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Flectar",
+                    "email": "tomas@flectar.com",
+                    "role": "Developer"
+                }
+            ],
+            "description": "Adds Cloudflare Turnstile CAPTCHA protection to your Flarum forum.",
+            "homepage": "https://flectar.com/",
+            "keywords": [
+                "captcha",
+                "cloudflare",
+                "flarum",
+                "turnstile"
+            ],
+            "support": {
+                "forum": "https://discuss.flarum.org/",
+                "issues": "https://github.com/flectar/flarum-ext-turnstile/issues/",
+                "source": "https://github.com/flectar/flarum-ext-turnstile/"
+            },
+            "time": "2026-09-05T13:06:48+00:00",
+            "published-time": "2026-09-05T13:08:14+00:00"
         },
         {
             "name": "fof/extend",

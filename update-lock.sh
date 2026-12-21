@@ -68,6 +68,7 @@ docker run --rm \
         # composer.json by hand is silently dropped from the next lock.
         composer require "fof/gamification${GAMIFICATION_VERSION:+:$GAMIFICATION_VERSION}" \
             "fof/webhooks:^1.3" "flarum-lang/dutch:^1.4" \
+            "flectar/flarum-turnstile:^1.1" \
             --no-install --no-scripts "--ignore-platform-req=ext-*"
 
         cp composer.json composer.lock /lock/

@@ -102,6 +102,8 @@ services:
       VOTE_UPVOTES_ONLY: ${VOTE_UPVOTES_ONLY:-false}
       VOTE_LIST_LAYOUT: ${VOTE_LIST_LAYOUT:-true}
       VOTE_SHOW_ON_LIST: ${VOTE_SHOW_ON_LIST:-true}
+      TURNSTILE_SITE_KEY: ${TURNSTILE_SITE_KEY:-}
+      TURNSTILE_SECRET_KEY: ${TURNSTILE_SECRET_KEY:-}
     volumes:
       - flarum-storage:/flarum/app/storage
       - flarum-assets:/flarum/app/public/assets

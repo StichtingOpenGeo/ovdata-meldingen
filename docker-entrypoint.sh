@@ -52,6 +52,12 @@ APP=/flarum/app
 : "${VOTE_LIST_LAYOUT:=true}"         # vote arrows on the discussion list
 : "${VOTE_SHOW_ON_LIST:=true}"        # vote totals on the discussion list
 
+# Cloudflare Turnstile captcha on sign-up and password reset. Applied on every
+# boot when both keys are set; the extension is only enabled then, because
+# with it on and no keys, every registration fails verification.
+: "${TURNSTILE_SITE_KEY:=}"
+: "${TURNSTILE_SECRET_KEY:=}"
+
 log() { printf '[entrypoint] %s\n' "$*"; }
 die() { printf '[entrypoint] ERROR: %s\n' "$*" >&2; exit 1; }
 
@@ -235,6 +241,22 @@ for ext in "${_extensions[@]}"; do
     log "enabling $ext"
     flarum extension:enable "$ext"
 done
+
+# --- captcha -----------------------------------------------------------------
+if [ -n "$TURNSTILE_SITE_KEY" ] && [ -n "$TURNSTILE_SECRET_KEY" ]; then
+    # The keys go into SQL unescaped; Cloudflare's are [A-Za-z0-9_-] only.
+    for _k in "$TURNSTILE_SITE_KEY" "$TURNSTILE_SECRET_KEY"; do
+        [[ "$_k" =~ ^[A-Za-z0-9_-]+$ ]] || die "TURNSTILE_* keys may only contain letters, digits, - and _"
+    done
+    log "enabling Turnstile captcha"
+    flarum extension:enable flectar-turnstile
+    mysql_q -e "INSERT INTO \`${DB_PREFIX}settings\` (\`key\`, \`value\`) VALUES
+                ('flectar-turnstile.site_key',   '${TURNSTILE_SITE_KEY}'),
+                ('flectar-turnstile.secret_key', '${TURNSTILE_SECRET_KEY}')
+                ON DUPLICATE KEY UPDATE \`value\` = VALUES(\`value\`);"
+else
+    log "TURNSTILE_SITE_KEY/TURNSTILE_SECRET_KEY not set: registration has no captcha"
+fi
 
 # --- one-time defaults -------------------------------------------------------
 sql_set_setting() {
