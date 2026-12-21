@@ -40,6 +40,7 @@
         "flarum/suspend": "*",
         "flarum/tags": "*",
         "flectar/flarum-turnstile": "^1.1",
+        "fof/anti-spam": "^1.1",
         "fof/gamification": "^1.6",
         "fof/webhooks": "^1.3"
     },

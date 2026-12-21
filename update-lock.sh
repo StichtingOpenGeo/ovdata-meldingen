@@ -67,7 +67,7 @@ docker run --rm \
         # rebuilt from the skeleton each run, so anything added only to
         # composer.json by hand is silently dropped from the next lock.
         composer require "fof/gamification${GAMIFICATION_VERSION:+:$GAMIFICATION_VERSION}" \
-            "fof/webhooks:^1.3" "flarum-lang/dutch:^1.4" \
+            "fof/webhooks:^1.3" "flarum-lang/dutch:^1.4" "fof/anti-spam:^1.1" \
             "flectar/flarum-turnstile:^1.1" \
             --no-install --no-scripts "--ignore-platform-req=ext-*"
 

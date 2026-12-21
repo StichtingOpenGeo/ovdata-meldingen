@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "f7ce0e1f14af38891070ce19bde25b9f",
+    "content-hash": "b2959f60e03f04f36a80626ee2ff425d",
     "packages": [
         {
             "name": "axy/backtrace",
@@ -2827,6 +2827,110 @@
             },
             "time": "2026-09-05T13:06:48+00:00",
             "published-time": "2026-09-05T13:08:14+00:00"
+        },
+        {
+            "name": "fof/anti-spam",
+            "version": "1.1.6",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/FriendsOfFlarum/anti-spam.git",
+                "reference": "bc9fc03c1747293ea0400289cb8590983219a4ad"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/FriendsOfFlarum/anti-spam/zipball/bc9fc03c1747293ea0400289cb8590983219a4ad",
+                "reference": "bc9fc03c1747293ea0400289cb8590983219a4ad",
+                "shasum": ""
+            },
+            "require": {
+                "flarum/core": "^1.8.0"
+            },
+            "replace": {
+                "fof/spamblock": "*",
+                "fof/stopforumspam": "*"
+            },
+            "require-dev": {
+                "flarum/approval": "*",
+                "flarum/audit": "*",
+                "flarum/flags": "^1.8",
+                "flarum/phpstan": "^1.8",
+                "flarum/suspend": "^1.8",
+                "flarum/tags": "*",
+                "flarum/testing": "^1.0.0",
+                "fof/oauth": "*",
+                "fof/user-bio": "*"
+            },
+            "type": "flarum-extension",
+            "extra": {
+                "flarum-cli": {
+                    "modules": {
+                        "js": true,
+                        "css": true,
+                        "admin": true,
+                        "forum": true,
+                        "locale": true,
+                        "gitConf": true,
+                        "styleci": true,
+                        "jsCommon": false,
+                        "prettier": true,
+                        "typescript": true,
+                        "bundlewatch": false,
+                        "editorConfig": true,
+                        "githubActions": true,
+                        "backendTesting": true
+                    }
+                },
+                "flarum-extension": {
+                    "icon": {
+                        "name": "fas fa-shield-alt",
+                        "color": "#fff",
+                        "backgroundColor": "#e74c3c"
+                    },
+                    "title": "FoF Anti Spam",
+                    "category": "feature",
+                    "optional-dependencies": [
+                        "flarum/suspend",
+                        "flarum/flags",
+                        "flarum/approval",
+                        "flarum/tags",
+                        "flarum/audit"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "FoF\\AntiSpam\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "IanM",
+                    "email": "ian@flarum.org",
+                    "role": "Developer"
+                }
+            ],
+            "description": "Effective tools to manage spammers on your community.",
+            "homepage": "https://friendsofflarum.org",
+            "keywords": [
+                "flarum"
+            ],
+            "support": {
+                "forum": "https://discuss.flarum.org/d/33698",
+                "issues": "https://github.com/FriendsOfFlarum/anti-spam/issues",
+                "source": "https://github.com/FriendsOfFlarum/anti-spam"
+            },
+            "funding": [
+                {
+                    "url": "https://opencollective.com/fof/donate",
+                    "type": "website"
+                }
+            ],
+            "time": "2026-11-06T11:57:15+00:00",
+            "published-time": "2026-11-06T12:02:21+00:00"
         },
         {
             "name": "fof/extend",
